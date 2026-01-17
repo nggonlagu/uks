@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UKS SD Muhammadiyah 1</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ===== HERO ===== */
+header {
+    background: linear-gradient(135deg, #2e8b57, #3cb371);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: white;
+    color: #2e8b57;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== SECTION ===== */
+section {
+    padding: 70px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #2e8b57;
+    font-size: 32px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ===== LOGIN MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    padding: 35px;
+    border-radius: 14px;
+    position: relative;
+}
+
+.login-box h3 {
+    text-align: center;
+    color: #2e8b57;
+}
+
+.login-box p {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.login-box label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-box input,
+.login-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #2e8b57;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #1f1f1f;
+    color: #bbb;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+    <h1>UKS SD Muhammadiyah 1</h1>
+    <p>Sistem Rekam Medis Digital untuk layanan kesehatan siswa yang cepat, rapi, dan aman.</p>
+    <a class="btn" onclick="openLogin()">Login Sistem</a>
+</header>
+
+<!-- FITUR -->
+<section>
+    <h2>Fitur Unggulan</h2>
+    <div class="grid">
+        <div class="card">🧑‍🎓 Data Kesehatan Siswa</div>
+        <div class="card">🩺 Pemeriksaan & Tindakan UKS</div>
+        <div class="card">📊 Laporan & Statistik</div>
+        <div class="card">🔐 Keamanan Data</div>
+    </div>
+</section>
+
+<!-- MANFAAT -->
+<section>
+    <h2>Manfaat Bagi Sekolah</h2>
+    <div class="grid">
+        <div class="card">✅ Administrasi lebih rapi</div>
+        <div class="card">✅ Monitoring kesehatan mudah</div>
+        <div class="card">✅ Mendukung akreditasi</div>
+        <div class="card">✅ Data aman & terpusat</div>
+    </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="login-box">
+        <span class="close" onclick="closeLogin()">&times;</span>
+        <h3>Login UKS</h3>
+        <p>UKS SD Muhammadiyah 1</p>
+
+        <form onsubmit="return previewLogin()">
+            <label>Username</label>
+            <input type="text" required>
+
+            <label>Password</label>
+            <input type="password" required>
+
+            <label>Login Sebagai</label>
+            <select required>
+                <option value="">-- Pilih Role --</option>
+                <option>Admin</option>
+                <option>Petugas UKS</option>
+            </select>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2026 UKS SD Muhammadiyah 1 – Sistem Rekam Medis Digital
+</footer>
+
+<script>
+function openLogin() {
+    document.getElementById("loginModal").classList.add("active");
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").classList.remove("active");
+}
+
+function previewLogin() {
+    alert("Login berhasil (preview saja)");
+    return false; // mencegah reload
+}
+</script>
+
+</body>
+</html>
