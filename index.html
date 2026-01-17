@@ -5,35 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UKS SD Muhammadiyah 1</title>
 
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
 body {
-    line-height: 1.6;
-    color: #333;
+  font-family: 'Poppins', sans-serif;
+}
+.navbar-brand {
+  font-weight: 700;
+}
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#2e8b57,#3cb371);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+.hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+.hero p {
+  font-size: 18px;
+}
+.btn-uks {
+  background: white;
+  color: #2e8b57;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 12px 30px;
+}
+.section-title {
+  font-weight: 700;
+  color: #2e8b57;
+  margin-bottom: 40px;
+}
+.card {
+  border: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border-radius: 15px;
+}
+#stats h2 {
+  font-size: 42px;
+  font-weight: 700;
+}
+footer {
+  background: #1f1f1f;
+  color: #bbb;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand text-success" href="#">UKS SD Muhammadiyah 1</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+        <li class="nav-item"><a class="nav-link" href="#benefits">Manfaat</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stats">Statistik</a></li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-uks ms-2" onclick="openLogin()">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 data-aos="fade-up">Sistem Rekam Medis UKS</h1>
+    <p data-aos="fade-up" data-aos-delay="150">
+      Platform digital modern untuk mencatat, memantau, dan mengelola kesehatan siswa secara aman dan efisien.
+    </p>
+    <button class="btn btn-uks mt-4" data-aos="zoom-in" onclick="openLogin()">Login Sistem</button>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section id="features" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center" data-aos="fade-up">Fitur Unggulan</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="card p-4 text-center">
+          🧑‍🎓 <h5 class="mt-2">Data Siswa</h5>
+          <p>Profil dan riwayat kesehatan siswa tersimpan rapi.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="card p-4 text-center">
+          🩺 <h5 class="mt-2">Pemeriksaan UKS</h5>
+          <p>Pencatatan keluhan, diagnosa, tindakan & obat.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card p-4 text-center">
+          📊 <h5 class="mt-2">Laporan</h5>
+          <p>Statistik kesehatan & laporan siap cetak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANFAAT -->
+<section id="benefits" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center" data-aos="fade-up">Manfaat Bagi Sekolah</h2>
+    <div class="row g-4">
+      <div class="col-md-3" data-aos="zoom-in"><div class="card p-3 text-center">Administrasi Lebih Rapi</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="150"><div class="card p-3 text-center">Monitoring Mudah</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="card p-3 text-center">Dukung Akreditasi</div></div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="450"><div class="card p-3 text-center">Data Aman</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIK -->
+<section id="stats" class="py-5 text-white" style="background:linear-gradient(135deg,#2e8b57,#3cb371);">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 col-6" data-aos="fade-up">
+        <h2 class="counter" data-target="420">0</h2>
+        <p>Total Siswa</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="150">
+        <h2 class="counter" data-target="1250">0</h2>
+        <p>Kunjungan UKS</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+        <h2 class="counter" data-target="980">0</h2>
+        <p>Tindakan Medis</p>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="450">
+        <h2 class="counter" data-target="5">0</h2>
+        <p>Petugas UKS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-success">Login Sistem UKS</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="return previewLogin()">
+          <input class="form-control mb-3" placeholder="Username" required>
+          <input type="password" class="form-control mb-3" placeholder="Password" required>
+          <select class="form-select mb-3" required>
+            <option value="">Pilih Role</option>
+            <option>Admin</option>
+            <option>Petugas UKS</option>
+          </select>
+          <button class="btn btn-success w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-3 text-center">
+  © 2026 UKS SD Muhammadiyah 1 – Sistem Rekam Medis Digital
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+AOS.init({ duration: 900, once: true });
+
+function openLogin() {
+  new bootstrap.Modal(document.getElementById('loginModal')).show();
 }
 
-/* ===== HERO ===== */
-header {
-    background: linear-gradient(135deg, #2e8b57, #3cb371);
-    color: white;
-    padding: 90px 20px;
-    text-align: center;
+function previewLogin() {
+  alert("Login berhasil (preview)");
+  return false;
 }
 
-header h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
+// Counter animation
+const counters = document.querySelectorAll('.counter');
+let started = false;
 
-header p {
-    max-width: 700px;
-    margin: auto;
+window.addEventListener('scroll', () => {
+  const section = document.getElementById('stats');
+  if (!section) return;
+
+  const top = section.getBoundingClientRect().top;
+  if (top < window.innerHeight - 100 && !started) {
+    counters.forEach(counter => {
+      const target = +counter.dataset.target;
+      let count = 0;
+      const step = target / 100;
+
+      const update = () => {
+        count += step;
+        if (count < target) {
+          counter.innerText = Math.ceil(count);
+          requestAnimationFrame(update);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      update();
+    });
+    started = true;
+  }
+});
+</script>
+
+</body>
+</html>
     font-size: 18px;
 }
 
